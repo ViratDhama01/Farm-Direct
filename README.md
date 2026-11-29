@@ -479,86 +479,27 @@ FarmDirect/
 
 # ⚙️ Installation
 
-## 1. Clone the Repository
+Install Node.js and npm, then run these commands.
 
-```bash
-git clone https://github.com/<your-username>/FarmDirect.git
-cd FarmDirect
-```
-
----
-
-## 2. Create Python Environment
-
-```bash
-python -m venv venv
-```
-
-### macOS / Linux
-
-```bash
-source venv/bin/activate
-```
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
----
-
-## 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 4. Configure Environment Variables
-
-Create a `.env` file:
-
-```env
-DATABASE_URL=your_database_url
-SECRET_KEY=your_secret_key
-API_KEY=your_api_key
-```
-
-Do not commit `.env` or other secrets to GitHub.
-
----
-
-## 5. Run Backend
-
-If using FastAPI:
-
-```bash
-uvicorn main:app --reload
-```
-
-The API can then be accessed through:
-
-```text
-http://127.0.0.1:8000
-```
-
-FastAPI documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-## 6. Run Frontend
-
-```bash
-cd frontend
-npm install
+```sh
+git clone https://github.com/ViratDhama01/Farm-Direct.git
+cd Farm-Direct
+npm ci
 npm run dev
 ```
+
+Open the URL printed by Vite. The app can use browser-local demo data when Supabase is unconfigured.
+
+To use Supabase, create `.env.local` in the repository root with your project URL and public anon key, then restart Vite.
+
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-public-anon-key
+```
+
+Use a public key intended for browser clients. Keep service-role keys out of Vite environment variables, which are bundled into the client. The repository includes a [Supabase schema](supabase_schema.sql).
+
+To build and preview the production bundle, run `npm run build` followed by `npm run preview`.
 
 ---
 
